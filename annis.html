@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio — ilan</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink:    #f7b8cc;
+      --pink-light: #fde8ef;
+      --mint:    #b8e8d4;
+      --mint-light: #e4f7f0;
+      --lavender: #d4b8f0;
+      --yellow:  #f7e8b8;
+      --white:   #fffbfd;
+      --text:    #5a4a5a;
+      --muted:   #a090a0;
+      --border:  #f0d8e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--pink-light);
+      color: var(--text);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(212,184,240,.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(184,232,212,.25) 0%, transparent 40%);
+    }
+
+    /* ── Decorative dots bg ─────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(var(--pink) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ─────────────────────────────── */
+    .navbar {
+      background: rgba(255,251,253,.85) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 2px dashed var(--border);
+    }
+    .navbar-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: #d97ca8 !important;
+      letter-spacing: .02em;
+    }
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .06em;
+      padding: .4rem .9rem !important;
+      border-radius: 20px;
+      transition: all .2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #d97ca8 !important;
+      background: var(--pink-light);
+    }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 100px 0 70px;
+      z-index: 1;
+    }
+    .hero-avatar {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 8px 30px rgba(217,124,168,.25);
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      margin: 0 auto 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.4rem;
+      color: #d97ca8;
+    }
+    .hero .lead {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: .5rem auto 1.5rem;
+    }
+    .badge-pill {
+      display: inline-block;
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: .3rem .85rem;
+      margin: .2rem;
+    }
+    .badge-pill.pink   { background: var(--pink-light);   border-color: var(--pink); }
+    .badge-pill.mint   { background: var(--mint-light);   border-color: var(--mint); }
+    .badge-pill.purple { background: #ede4fa; border-color: var(--lavender); }
+
+    /* ── CARDS ───────────────────────────────── */
+    .card-cute {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 4px 4px 0px var(--pink);
+      transition: transform .2s, box-shadow .2s;
+      overflow: hidden;
+      position: relative; z-index: 1;
+    }
+    .card-cute:hover {
+      transform: translateY(-4px) rotate(.4deg);
+      box-shadow: 6px 8px 0px var(--pink);
+    }
+
+    /* ── SECTION TITLES ─────────────────────── */
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.6rem;
+      color: #d97ca8;
+      margin-bottom: 2rem;
+    }
+    .section-title::after {
+      content: ' ✿';
+      font-size: 1.1rem;
+    }
+    section { position: relative; z-index: 1; }
+
+    /* ── SKILL BAR ───────────────────────────── */
+    .skill-bar {
+      background: var(--pink-light);
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: .4rem;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+    }
+    .skill-fill.mint {
+      background: linear-gradient(90deg, var(--mint), #7dd4b8);
+    }
+
+    /* ── PROJECT THUMB ───────────────────────── */
+    .project-thumb {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      border-radius: 14px 14px 0 0;
+    }
+    .thumb-pink   { background: linear-gradient(135deg, #fde8ef, #f7b8cc); }
+    .thumb-mint   { background: linear-gradient(135deg, #e4f7f0, #b8e8d4); }
+    .thumb-purple { background: linear-gradient(135deg, #ede4fa, #d4b8f0); }
+    .thumb-yellow { background: linear-gradient(135deg, #fdf6e4, #f7e8b8); }
+
+    /* ── CONTACT CARD ────────────────────────── */
+    .contact-item {
+      display: flex; align-items: center; gap: .75rem;
+      background: var(--pink-light);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: .75rem 1.1rem;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .contact-item:hover {
+      background: white;
+      box-shadow: 3px 3px 0 var(--pink);
+      transform: translateY(-2px);
+      color: #d97ca8;
+    }
+    .contact-item i { font-size: 1.1rem; color: #d97ca8; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: white;
+      border-top: 2px dashed var(--border);
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    /* ── BTN ─────────────────────────────────── */
+    .btn-pink {
+      background: var(--pink);
+      border: none;
+      color: white;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: .55rem 1.6rem;
+      box-shadow: 3px 3px 0 #e898b8;
+      transition: all .2s;
+    }
+    .btn-pink:hover {
+      background: #e898b8;
+      transform: translateY(-2px);
+      box-shadow: 4px 5px 0 #d07898;
+      color: white;
+    }
+    .btn-outline-pink {
+      background: transparent;
+      border: 2px solid var(--pink);
+      color: #d97ca8;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: .5rem 1.4rem;
+      transition: all .2s;
+    }
+    .btn-outline-pink:hover {
+      background: var(--pink-light);
+      transform: translateY(-2px);
+    }
+
+    /* ── STICKER FLOAT ───────────────────────── */
+    .sticker {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: .55;
+      animation: float 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50%      { transform: translateY(-10px) rotate(5deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">✿ ilan</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list" style="color:#d97ca8;font-size:1.4rem"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" href="#tentang">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skill">Skill</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyek">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero text-center" id="tentang">
+    <!-- floating stickers -->
+    <span class="sticker" style="top:30px;left:8%;animation-delay:0s">🌸</span>
+    <span class="sticker" style="top:60px;right:9%;animation-delay:1s">⭐</span>
+    <span class="sticker" style="bottom:20px;left:15%;animation-delay:2s">🍬</span>
+    <span class="sticker" style="bottom:10px;right:12%;animation-delay:.5s">🌷</span>
+
+    <div class="container">
+      <!-- Avatar placeholder -->
+      <div class="hero-avatar mx-auto">🌸</div>
+
+      <h1>Ilan's space</h1>
+      <p class="lead">Web Developer & UI Designer yang suka hal-hal lucu ✨<br/>Fresh Graduate · Suka Manga · Pecinta Kopi Susu</p>
+
+      <div class="mb-4">
+        <span class="badge-pill pink">HTML/CSS</span>
+        <span class="badge-pill mint">JavaScript</span>
+        <span class="badge-pill purple">Bootstrap</span>
+        <span class="badge-pill pink">Figma</span>
+        <span class="badge-pill mint">React (belajar!)</span>
+      </div>
+
+      <a href="#proyek" class="btn btn-pink me-2">Lihat Proyek</a>
+      <a href="#kontak" class="btn btn-outline-pink">Hubungi Saya</a>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="py-5" id="about-strip">
+    <div class="container">
+      <div class="card-cute p-4">
+        <div class="row align-items-center g-4">
+          <div class="col-md-4 text-center">
+            <div style="font-size:3rem">👩‍💻</div>
+            <h5 class="fw-800 mt-2" style="color:#d97ca8">Tentang Saya</h5>
+          </div>
+          <div class="col-md-8">
+            <p style="color:var(--muted);line-height:1.8;margin:0">
+              Halo! Nama saya <strong style="color:#d97ca8">Ilan</strong>, seorang mahasiswa Teknik Informatika semester 6 yang sedang membangun portofolio pertamanya.
+              Saya suka membuat tampilan web yang cantik dan mudah digunakan. Hobi saya membaca manga, dengerin lo-fi, dan mencoba resep kue baru! 🍰
+              Saya terbuka untuk <strong style="color:#d97ca8">freelance & kolaborasi</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="py-5" id="skill">
+    <div class="container">
+      <h2 class="section-title text-center">Skill Saya</h2>
+      <div class="row g-4">
+
+        <div class="col-md-6">
+          <div class="card-cute p-4 h-100">
+            <h6 class="fw-bold mb-3" style="color:#d97ca8"><i class="bi bi-code-slash me-2"></i>Frontend</h6>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>HTML & CSS</span><small class="text-muted">90%</small></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>JavaScript</span><small class="text-muted">65%</small></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Bootstrap</span><small class="text-muted">80%</small></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between"><span>React</span><small class="text-muted">30%</small></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card-cute p-4 h-100">
+            <h6 class="fw-bold mb-3" style="color:#7dbfa8"><i class="bi bi-palette me-2"></i>Design & Tools</h6>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Figma</span><small class="text-muted">75%</small></div>
+              <div class="skill-bar"><div class="skill-fill mint" style="width:75%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Canva</span><small class="text-muted">85%</small></div>
+              <div class="skill-bar"><div class="skill-fill mint" style="width:85%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><span>Git & GitHub</span><small class="text-muted">55%</small></div>
+              <div class="skill-bar"><div class="skill-fill mint" style="width:55%"></div></div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between"><span>VS Code</span><small class="text-muted">90%</small></div>
+              <div class="skill-bar"><div class="skill-fill mint" style="width:90%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="py-5" id="proyek">
+    <div class="container">
+      <h2 class="section-title text-center">Proyek Saya</h2>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card-cute h-100 d-flex flex-column">
+            <div class="project-thumb thumb-pink">🛍️</div>
+            <div class="p-3 flex-grow-1">
+              <h6 class="fw-bold">Toko Online Kue</h6>
+              <p style="font-size:.83rem;color:var(--muted)">Landing page toko kue dengan cart sederhana menggunakan HTML, CSS, JS vanilla.</p>
+              <div><span class="badge-pill" style="font-size:.7rem">HTML</span><span class="badge-pill" style="font-size:.7rem">CSS</span><span class="badge-pill" style="font-size:.7rem">JS</span></div>
+            </div>
+            <div class="p-3 pt-0 d-flex gap-2">
+              <a href="#" class="btn btn-pink btn-sm flex-fill"><i class="bi bi-eye me-1"></i>Demo</a>
+              <a href="#" class="btn btn-outline-pink btn-sm flex-fill"><i class="bi bi-github me-1"></i>Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card-cute h-100 d-flex flex-column">
+            <div class="project-thumb thumb-mint">📚</div>
+            <div class="p-3 flex-grow-1">
+              <h6 class="fw-bold">Aplikasi To-Do List</h6>
+              <p style="font-size:.83rem;color:var(--muted)">To-do list dengan fitur tambah, hapus, dan tandai selesai. Data tersimpan di localStorage.</p>
+              <div><span class="badge-pill" style="font-size:.7rem">JS</span><span class="badge-pill" style="font-size:.7rem">Bootstrap</span></div>
+            </div>
+            <div class="p-3 pt-0 d-flex gap-2">
+              <a href="#" class="btn btn-pink btn-sm flex-fill"><i class="bi bi-eye me-1"></i>Demo</a>
+              <a href="#" class="btn btn-outline-pink btn-sm flex-fill"><i class="bi bi-github me-1"></i>Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card-cute h-100 d-flex flex-column">
+            <div class="project-thumb thumb-purple">🎨</div>
+            <div class="p-3 flex-grow-1">
+              <h6 class="fw-bold">Desain UI Mobile App</h6>
+              <p style="font-size:.83rem;color:var(--muted)">Prototype desain aplikasi jurnal harian dengan Figma. Estetik pastel & clean.</p>
+              <div><span class="badge-pill" style="font-size:.7rem">Figma</span><span class="badge-pill" style="font-size:.7rem">UI Design</span></div>
+            </div>
+            <div class="p-3 pt-0 d-flex gap-2">
+              <a href="#" class="btn btn-pink btn-sm flex-fill"><i class="bi bi-eye me-1"></i>Demo</a>
+              <a href="#" class="btn btn-outline-pink btn-sm flex-fill"><i class="bi bi-figma me-1"></i>Figma</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="card-cute h-100 d-flex flex-column">
+            <div class="project-thumb thumb-yellow">🌐</div>
+            <div class="p-3 flex-grow-1">
+              <h6 class="fw-bold">Website Portofolio ini!</h6>
+              <p style="font-size:.83rem;color:var(--muted)">Portofolio pribadi yang kamu lihat sekarang. Dibuat dengan Bootstrap 5 dan sedikit cinta. 💕</p>
+              <div><span class="badge-pill" style="font-size:.7rem">HTML</span><span class="badge-pill" style="font-size:.7rem">Bootstrap</span></div>
+            </div>
+            <div class="p-3 pt-0 d-flex gap-2">
+              <a href="#" class="btn btn-pink btn-sm flex-fill"><i class="bi bi-house me-1"></i>Ini dia!</a>
+              <a href="#" class="btn btn-outline-pink btn-sm flex-fill"><i class="bi bi-github me-1"></i>Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="py-5" id="kontak">
+    <div class="container">
+      <h2 class="section-title text-center">Yuk Terhubung!</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-7">
+          <div class="card-cute p-4 text-center">
+            <p style="color:var(--muted);margin-bottom:1.5rem">
+              Saya terbuka untuk proyek freelance, kolaborasi, atau sekadar ngobrol soal desain & koding! Jangan sungkan menghubungi saya ya~ ✉️
+            </p>
+            <div class="d-flex flex-column gap-3">
+              <a href="mailto:ilan@email.com" class="contact-item">
+                <i class="bi bi-envelope-fill"></i>
+                ilan@email.com
+              </a>
+              <a href="#" class="contact-item">
+                <i class="bi bi-github"></i>
+                github.com/itsilan
+              </a>
+              <a href="#" class="contact-item">
+                <i class="bi bi-linkedin"></i>
+                linkedin.com/in/itsilan
+              </a>
+              <a href="#" class="contact-item">
+                <i class="bi bi-instagram"></i>
+                @ilan.dev
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center mt-3">
+    <div class="container">
+      <p class="mb-1">Dibuat dengan 💕 oleh <strong style="color:#d97ca8">Hana Putri</strong></p>
+      <p class="mb-0" style="font-size:.78rem">© 2025 · HTML + CSS + Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
